@@ -1,0 +1,14 @@
+{
+  "name": "wa-win7-x86",
+  "version": "1.0.0",
+  "description": "WhatsApp Web Wrapper untuk Windows 7 32-bit (x86)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . WhatsApp-Win7-x86 --platform=win32 --arch=ia32 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-packager": "17.1.2"
+  }
+}

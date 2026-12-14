@@ -1,0 +1,31 @@
+name: Build WhatsApp Win7 x86
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Instal dependensi
+        run: npm install
+
+      - name: Build aplikasi Windows 32-bit (ia32)
+        run: npm run build
+
+      - name: Upload hasil build (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: WhatsApp-Win7-x86
+          path: dist/WhatsApp-Win7-x86-win32-ia32/
